@@ -106,6 +106,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .back{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:14px 0 0;cursor:pointer}
 .hero{display:grid;gap:6px;padding-block:10px 8px}
 .hero h1{font-size:34px;line-height:1.05;text-transform:uppercase}
+.when{border:1px solid var(--line,#d9dee5);border-radius:12px;padding:10px 14px;display:grid;gap:4px;margin-top:6px;background:var(--card,#fff)}.when .wl{font-size:16px}.when .wl b{font-family:var(--display)}.when .src{font-size:12px;color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px;align-items:center}
 .meta a{color:var(--accent)}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-block:8px}
@@ -441,7 +442,7 @@ const I18N={
   w1:'Kolo I',w2:'Kolo II',w3:'Kolo III',w4:'Kolo IV',l1:'O 17. místo',l2:'O 13. místo',l3:'O 9. místo',l4:'O 7. místo',l5:'O 5. místo',qk:'Rozhodující zápasy',
   winBracket:'Pavouk vítězů',loseBracket:'Pavouk poražených (druhá šance)',finals:'Semifinále a medaile',qualKo:'Kvalifikace – zápasy o postup',
   W:'V',L:'P',seedRef:n=>`nasazený ${n}`,addTitle:'Přidat turnaj',addHelp:'Vlož odkaz na turnaj z volejbalpraha.cz nebo cvf.cz. Claude za pár minut načte páry, los i výsledky.',
-  addBtn:'Přidat turnaj',refreshBtn:'Obnovit výsledky',refreshHelp:'Obnovit výsledky: dopíše výsledky a body holek za posledních 14 dní, na 14 dní dopředu najde turnaje, kam jsou holky přihlášené (Pražská beachliga i ČVS), a znovu načte jejich přihlášené páry, nasazení, divoké karty a los. Aktualizuje i žebříčky. Jiný turnaj přidáte vložením odkazu.',refreshShort:'Obnovit',ownerHint:'Obnovit data (jen pro správce, otevře verzi v Claude)',reloadHint:'Načíst nejnovější data. Aktualizují se samy, o víkendech každých 15 minut.',refreshBusyShort:'Načítá se…',badLink:'Použij odkaz z volejbalpraha.cz nebo cvf.cz.',saveFail:'Nepodařilo se uložit. Turnaje může přidávat jen vlastník stránky.',
+  addBtn:'Přidat turnaj',refreshBtn:'Obnovit výsledky',refreshHelp:'Obnovit výsledky: dopíše výsledky a body holek za posledních 14 dní, na 14 dní dopředu najde turnaje, kam jsou holky přihlášené (Pražská beachliga i ČVS), a znovu načte jejich přihlášené páry, nasazení, divoké karty a los. Aktualizuje i žebříčky. Jiný turnaj přidáte vložením odkazu.',refreshShort:'Obnovit',ownerHint:'Obnovit data (jen pro správce, otevře verzi v Claude)',reloadHint:'Načíst nejnovější data. Aktualizují se samy, ve dny turnajů každých 15 minut, jinak každé 3 hodiny.',refreshBusyShort:'Načítá se…',badLink:'Použij odkaz z volejbalpraha.cz nebo cvf.cz.',saveFail:'Nepodařilo se uložit. Turnaje může přidávat jen vlastník stránky.',
   starting:'Spouštím aktualizaci…',loadingAdd:'Načítám turnaj. Obvykle to trvá pár minut, stránka se obnoví sama.',loadingRefresh:'Stahuji nejnovější los a výsledky. Stránka se obnoví sama.',
   kickFail:'Uloženo, ale aktualizaci se odsud nepodařilo spustit. Povol pro tuto stránku konektor Claude Code Remote (Oprávnění) a klikni na Obnovit výsledky.',
   st:{pending:'ve frontě',working:'načítá se…',done:'načteno',error:'nepodařilo se načíst'},refreshJob:'Obnovit výsledky',
@@ -452,7 +453,7 @@ const I18N={
   h2hFill:'Vyberte soupeřku (jméno a příjmení) a zobrazí se vzájemné zápasy.',
   h2hNote:(d,n)=>`Počítá se ze zápasů, které jsou v datech (od ${d}). Pražská beachliga u starších turnajů výsledky jednotlivých zápasů na webu nezveřejňuje, u ${n} turnajů máme jen konečná umístění.`,
   wo:'skreč',
-  leagueN:n=>`${n}. liga`,showAll:n=>`Zobrazit celé pořadí (${n})`,noResult:'umístění zatím nezveřejněno',
+  leagueN:n=>`${n}. liga`,cvfPreDraw:'Los a rozpis zápasů zveřejní ČVS před turnajem (Google tabulka na stránce turnaje). Zatím je k dispozici jen startovní listina.',whenTitle:'Kdy a kde hraje',wNext:'Při postupu:',wStart:'začátek',wCheckin:'prezence',wFrom:'Z propozic turnaje',wPlaces:'v propozicích je uvedeno více míst',wNoInfo:'Organizátor zatím nezveřejnil, kdy se která liga hraje.',showAll:n=>`Zobrazit celé pořadí (${n})`,noResult:'umístění zatím nezveřejněno',
   queue:n=>`Ve frontě čeká ${n} turnajů. Jedno kliknutí na Obnovit výsledky načte dalších asi 8.`,
   busy:n=>`Probíhá aktualizace, obvykle 5 až 20 minut. Tlačítko se znovu zapne, až doběhne, a stránka se obnoví sama.`,
   noData:'Data se nepodařilo načíst. Zkus stránku znovu načíst za minutu.',qualif:'Kvalifikace',main:'Hlavní soutěž',stage:'Část',
@@ -480,7 +481,7 @@ const I18N={
   w1:'Round I',w2:'Round II',w3:'Round III',w4:'Round IV',l1:'For 17th',l2:'For 13th',l3:'For 9th',l4:'For 7th',l5:'For 5th',qk:'Deciding matches',
   winBracket:'Winners bracket',loseBracket:'Losers bracket (second chance)',finals:'Semifinals and medals',qualKo:'Qualification deciders',
   W:'W',L:'L',seedRef:n=>`seed ${n}`,addTitle:'Add a tournament',addHelp:'Paste the tournament link from volejbalpraha.cz or cvf.cz. Claude loads the pairs, the draw and results in a few minutes.',
-  addBtn:'Add tournament',refreshBtn:'Refresh results',refreshHelp:'Refresh results: fills in the girls\' results and points from the last 14 days, finds tournaments in the next 14 days the girls are registered for (Prague league and ČVS) and reloads their registered pairs, seeding, wild cards and draw. Also updates the rankings. Add any other tournament by pasting its link.',refreshShort:'Refresh',ownerHint:'Refresh data (admin only, opens the Claude version)',reloadHint:'Load the latest data. They update automatically, every 15 minutes at weekends.',refreshBusyShort:'Loading…',badLink:'Use a link from volejbalpraha.cz or cvf.cz.',saveFail:'Could not save. Only the page owner can add tournaments.',
+  addBtn:'Add tournament',refreshBtn:'Refresh results',refreshHelp:'Refresh results: fills in the girls\' results and points from the last 14 days, finds tournaments in the next 14 days the girls are registered for (Prague league and ČVS) and reloads their registered pairs, seeding, wild cards and draw. Also updates the rankings. Add any other tournament by pasting its link.',refreshShort:'Refresh',ownerHint:'Refresh data (admin only, opens the Claude version)',reloadHint:'Load the latest data. They update automatically, every 15 minutes on tournament days, otherwise every 3 hours.',refreshBusyShort:'Loading…',badLink:'Use a link from volejbalpraha.cz or cvf.cz.',saveFail:'Could not save. Only the page owner can add tournaments.',
   starting:'Starting the update…',loadingAdd:'Loading the tournament. It usually takes a few minutes; the page refreshes by itself.',loadingRefresh:'Fetching the latest draw and results. The page refreshes by itself.',
   kickFail:'Saved, but the update could not be started from here. Allow the Claude Code Remote connector for this page (Permissions), then tap Refresh results.',
   st:{pending:'queued',working:'loading…',done:'loaded',error:'could not load'},refreshJob:'Refresh results',
@@ -491,7 +492,7 @@ const I18N={
   h2hFill:'Choose an opponent (first and last name) to see the matches.',
   h2hNote:(d,n)=>`Counted from the matches in the data (since ${d}). For older tournaments the Prague league site does not publish single match results; for ${n} tournaments we only have final places.`,
   wo:'walkover',
-  leagueN:n=>`League ${n}`,showAll:n=>`Show full standings (${n})`,noResult:'place not published yet',
+  leagueN:n=>`League ${n}`,cvfPreDraw:'ČVS publishes the draw and schedule before the tournament (Google sheet on the tournament page). For now only the start list is available.',whenTitle:'When and where',wNext:'If she advances:',wStart:'start',wCheckin:'check-in',wFrom:'From the tournament notice',wPlaces:'the notice lists more venues',wNoInfo:'The organiser has not published yet when each league plays.',showAll:n=>`Show full standings (${n})`,noResult:'place not published yet',
   queue:n=>`${n} tournaments are queued. One tap on Refresh results loads about 8 more.`,
   busy:n=>`An update is running, usually 5 to 20 minutes. The button turns back on when it finishes and the page reloads by itself.`,
   noData:'The data could not be loaded. Reload the page in a minute.',qualif:'Qualification',main:'Main draw',stage:'Stage',
@@ -517,10 +518,23 @@ function focusOf(team){if(!team||!DATA)return null;const names=[team.p1,team.p2]
 function focusKeys(league){return league.teams.filter(t=>(focusOf(t)||[]).length).map(t=>t.key)}
 function seriesOf(t){if(t.series)return t.series;if(t.source==='cvf')return 'abv';return /letní/i.test(t.name)?'leto':'pbl'}
 function seasonOf(t){const d=new Date(t.date+'T12:00:00');if(seriesOf(t)==='pbl'){const y=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;return `${y}/${String(y+1).slice(2)}`}return String(d.getFullYear())}
-function catOf(t){return (t.category||'').replace('Ž','').replace('Z','')}
+function catOf(t){const c=t.category||'';return /^U\d{2}[ŽZ]$/.test(c)?c.slice(0,3):c}
 function playersIn(t){const out=new Set();for(const l of t.leagues)for(const tm of l.teams)for(const p of (focusOf(tm)||[]))out.add(p);return [...out]}
 const isCvf=l=>(l.system||'').startsWith('cvf-');
-function statusOf(t){const today=new Date().toISOString().slice(0,10);if(t.date<today&&t.status!=='upcoming')return 'finished';if(t.date<today&&t.status==='upcoming'&&t.leagues&&t.leagues.length)return 'finished';return t.status}
+// ČVS start list before the draw is published: only the registered pairs, no projected groups (ČVS systems differ from PVS)
+const preDraw=(t,l)=>t.source==='cvf'&&!isCvf(l)&&!l.official;
+// status from the days the girls' leagues actually play (a league can play on Sunday of a tournament dated Saturday)
+function playDays(t){const ds=(t.leagues||[]).filter(l=>l.when&&l.when.date&&focusKeys(l).length).map(l=>l.when.date);return ds.length?ds.sort():[t.date]}
+// every girl in this tournament already has her final placement (all her matches are over)
+const _done=new WeakMap();
+function allPlaced(t){if(_done.has(t))return _done.get(t);let res=false;
+  try{const need=new Set(),got=new Set();
+    for(const lg of t.leagues||[]){const fks=focusKeys(lg);if(!fks.length)continue;let L=null;try{L=build(t,lg,false)}catch{}
+      for(const k of fks){const tm=lg.teams.find(x=>x.key===k);for(const g of (focusOf(tm)||[])){need.add(g);const fr=L&&L.final&&L.final.find(r=>r.key===k);if(fr&&!fr.q)got.add(g)}}}
+    res=need.size>0&&[...need].every(g=>got.has(g))}catch{}
+  _done.set(t,res);return res}
+function statusOf(t){const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Prague'});const ds=playDays(t);
+  if(today<ds[0])return 'upcoming';if(today>ds[ds.length-1])return 'finished';return allPlaced(t)?'finished':'live'}
 
 /* ---- build a league model (PVS or ČVS) ---- */
 function buildPvs(t,league,forceProj){
@@ -543,7 +557,7 @@ function buildPvs(t,league,forceProj){
 function buildCvf(t,league,forceProj){
   const byKey=Object.fromEntries(league.teams.map(x=>[x.key,x]));
   const mainL=t.leagues.find(l=>l.system&&l.system!=='cvf-q18');
-  const tpl=cvfTemplate(league.system,{mainSize:mainL?cvfTemplate(mainL.system)?.size:24});
+  const tpl=cvfTemplate(league.system,{mainSize:mainL?cvfTemplate(mainL.system)?.size:(t.mainSize||24)});
   const hasOff=!!(league.official&&league.official.matches&&league.official.matches.length);
   if(!tpl)return {kind:'cvf-raw',byKey,groups:[],ko:[],official:hasOff,hasOfficial:hasOff,raw:league.official?.matches||[]};
   const R=resolveTpl(tpl,league.teams,forceProj?null:league.official);
@@ -582,6 +596,26 @@ function profilesView(){
       <div class="rk">${tbl(T('prof_pvs'),p.pvs,true,p.pvsUrl)}${tbl(T('prof_abv'),(p.abv||[]).filter(r=>!(ABV_EXCLUDE[p.name]||[]).includes(r.code)),false,p.cvfUrl)}</div></article>`};
   return `<div class="profiles">${P.players.map(card).join('')}</div><div class="asof">${T('asOf',fmtDate(P.asOf))}</div>`;
 }
+/* ---- when and where each of the girls' leagues plays (parsed from the PVS notice) ---- */
+const fmtDayLong=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(loc(),{weekday:'long'})}catch{return ''}};
+const fmtDM=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(loc(),{day:'numeric',month:'numeric'})}catch{return d}};
+function girlLeagues(t){return t.leagues.filter(l=>focusKeys(l).length)}
+function whenList(t){return girlLeagues(t).filter(l=>l.when).map(l=>({l,w:l.when,date:l.when.date||t.date,venue:l.when.venue||(!l.when.places?t.venue:null)}))}
+function whenShort(t,l){const w=l.when;if(!w)return '';const d=w.date||t.date;return [fmtDayLong(d)+' '+fmtDM(d),w.start].filter(Boolean).join(' · ')}
+function whenBox(t){
+  if(!girlLeagues(t).length)return '';
+  const W=whenList(t);if(t.source!=='pvs'&&!W.length)return '';
+  const hasMain=W.some(x=>/^hlavní/i.test(x.l.name));
+  if(!W.length)return statusOf(t)==='finished'?'':`<div class="when"><span class="eyebrow">${T('whenTitle')}</span><span class="note">${T('wNoInfo')}</span></div>`;
+  const rows=W.map(({l,w,date,venue})=>{
+    const tm=[w.start?`${T('wStart')} ${esc(w.start)}`:'',w.checkin?`${T('wCheckin')} ${esc(w.checkin)}`:''].filter(Boolean).join(', ');
+    const place=venue?esc(venue):w.places?`${esc(t.venue||'')} <small>(${T('wPlaces')}: ${w.places.map(esc).join('; ')})</small>`:'';
+    const nx=w.next&&!hasMain?`<div class="wl">${T('wNext')} <b>${esc(w.next.name)}</b> · ${esc(fmtDayLong(w.next.date))} ${esc(fmtDate(w.next.date))}${w.next.start?' · '+T('wStart')+' '+esc(w.next.start):''}</div>`:'';
+    const src=w.assumed?esc(w.src[0]):`${T('wFrom')}: „${[...w.src,...(nx&&w.next.src?[w.next.src]:[])].map(esc).join(' / ')}“`;
+    return `<div class="wl"><b>${esc(l.name)}</b> · ${esc(fmtDayLong(date))} ${esc(fmtDate(date))}${tm?' · '+tm:''}${place?' · '+place:''}</div>${nx}
+      <div class="src">${src}</div>`}).join('');
+  return `<div class="when"><span class="eyebrow">${T('whenTitle')}</span>${rows}</div>`;
+}
 /* ---- list view ---- */
 function listView(){
   const all=DATA.tournaments;
@@ -590,8 +624,8 @@ function listView(){
   const seasons=[...new Set(all.map(seasonOf))].sort().reverse();
   const players=DATA.players;
   const pass=t=>(F.player==='all'||playersIn(t).includes(F.player))&&(F.series==='all'||seriesOf(t)===F.series)&&(F.cat==='all'||catOf(t)===F.cat)&&(F.season==='all'||seasonOf(t)===F.season);
-  const today=new Date().toISOString().slice(0,10);
-  const list=all.filter(pass).sort((a,b)=>{const ua=a.date>=today,ub=b.date>=today;if(ua!==ub)return ua?-1:1;return ua?a.date.localeCompare(b.date):b.date.localeCompare(a.date)});
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Prague'});
+  const lastDay=t=>{const d=playDays(t);return d[d.length-1]};const list=all.filter(pass).sort((a,b)=>{const ua=lastDay(a)>=today,ub=lastDay(b)>=today;if(ua!==ub)return ua?-1:1;return ua?lastDay(a).localeCompare(lastDay(b)):lastDay(b).localeCompare(lastDay(a))});
   let h=profilesView()+navTabs('list')+`<div class="filters">
     <label><span class="eyebrow">${T('player')}</span><select id="fPlayer">${opts([['all',players.length===2?T('both'):T('all')],...players.map(p=>[p,p])],F.player)}</select></label>
     <label><span class="eyebrow">${T('series')}</span><select id="fSeries">${opts([['all',T('all')],['pbl',T('s_pbl')],['leto',T('s_leto')],['abv',T('s_abv')]],F.series)}</select></label>
@@ -605,16 +639,18 @@ function listView(){
       for(const k of fks){const tm=lg.teams.find(x=>x.key===k);const who=(focusOf(tm)||[]).map(FIRST).join(' + ');
         const fr=L&&L.final&&L.final.find(r=>r.key===k);
         const fn=(focusOf(tm)||[]).map(x=>x.toLowerCase());const partner=[tm.p1,tm.p2].find(x=>!fn.includes((x||'').toLowerCase()));
-        const ln=(lg.name||'').match(/(\d+)/);const lgTxt=t.source==='pvs'&&ln?T('leagueN',ln[1]):(lg.system==='cvf-q18'?T('qualif'):'');
+        const ln=(lg.name||'').match(/(\d+)/);const lgTxt=t.source==='pvs'&&ln?T('leagueN',ln[1]):(lg.system==='cvf-q18'||/^kvalifikace/i.test(lg.name||'')?T('qualif'):/^náhradníci/i.test(lg.name||'')?lg.name:'');
         if(lg.system==='cvf-q18'&&fr&&fr.q)continue;
         if(/kvalifikace/i.test(lg.name||'')&&t.leagues.some(o=>o!==lg&&o.teams.some(x=>x.key===k)))continue;
-        const bits=[lgTxt,fr?placeTxt(fr):''].filter(Boolean).join(' · ');
+        const bits=[lgTxt,!fr&&statusOf(t)!=='finished'?whenShort(t,lg):'',fr?placeTxt(fr):''].filter(Boolean).join(' · ');
         const pend=!fr&&statusOf(t)==='finished'&&lg.teams.length?' · '+T('noResult'):'';
         chips.push(`<span class="pill her chipwrap"><b>${esc(who)}</b>${partner?' + '+esc(partner):''}${bits?' · '+esc(bits):''}${pend}</span>`)}}
     if(!t.leagues.length)chips.push(`<span class="pill">${T('notReg')}</span>`);
     const sx=statusOf(t);const st=sx==='live'?`<span class="pill live">${T('live')}</span>`:sx==='upcoming'?`<span class="pill">${T('upcoming')}</span>`:'';
-    h+=`<button type="button" class="trow" data-id="${esc(t.id)}"><span class="d">${fmtDate(t.date)}<small>${esc(fmtDay(t.date))}</small></span>
-      <span class="n"><b>${esc(t.name)}</b><span>${esc(t.round||'')}${t.round?' · ':''}${esc(t.venue||'')} · ${T('s_'+seriesOf(t))}</span></span>
+    const W=whenList(t).sort((a,b)=>(a.date+(a.w.start||'')).localeCompare(b.date+(b.w.start||'')));const d0=W.length?W[0].date:t.date;
+    const vs=[...new Set(W.map(x=>x.venue).filter(Boolean))];const venueTxt=vs.length===1?vs[0]:(t.venue||'');
+    h+=`<button type="button" class="trow" data-id="${esc(t.id)}"><span class="d">${fmtDate(d0)}<small>${esc(fmtDayLong(d0))}${W.length&&W[0].w.start?' '+esc(W[0].w.start):''}</small></span>
+      <span class="n"><b>${esc(t.name)}</b><span>${esc(t.round||'')}${t.round?' · ':''}${esc(venueTxt)} · ${T('s_'+seriesOf(t))}</span></span>
       <span class="who">${st}${chips.join('')}</span></button>`}
   h+='</div>';
   $('#view').innerHTML=h;
@@ -630,15 +666,17 @@ function detailView(t){
   const li=leagueSel[t.id]??(defLeague>=0?defLeague:0);const league=t.leagues[li];
   let h=`<button class="back" type="button" id="backBtn">${T('back')}</button>`;
   const sx=statusOf(t);const statusPill=sx==='live'?`<span class="pill live">${T('live')}</span>`:sx==='finished'?`<span class="pill">${T('finished')}</span>`:`<span class="pill">${T('upcoming')}</span>`;
-  h+=`<div class="hero"><div class="eyebrow">${esc(T('s_'+seriesOf(t)))} · ${esc(t.round||'')} · ${esc(t.category||'')}</div><h1>${esc(t.name)}</h1>
+  h+=`<div class="hero"><div class="eyebrow">${[T('s_'+seriesOf(t)),t.round,t.category,...t.leagues.filter(l=>!isCvf(l)&&focusKeys(l).length).map(l=>l.name)].filter(Boolean).map(esc).join(' · ')}</div><h1>${esc(t.name)}</h1>
     <div class="meta"><span>${fmtDate(t.date)}${t.start?', '+esc(t.start):''}</span><span>${esc(t.venue||'')}</span>${t.model?`<span>${esc(t.model)}</span>`:''}
     <a href="${esc(t.url)}" target="_blank" rel="noopener">${T('source')} ↗</a>${t.sheet?`<a href="${esc(t.sheet)}" target="_blank" rel="noopener">${T('sheet')} ↗</a>`:''}</div>
-    <div class="meta">${statusPill}${playersIn(t).map(p=>`<span class="pill her">${esc(FIRST(p))}</span>`).join('')}</div></div>`;
+    <div class="meta">${statusPill}${playersIn(t).map(p=>`<span class="pill her">${esc(FIRST(p))}</span>`).join('')}</div>${whenBox(t)}</div>`;
   if(!league){h+=`<div class="empty"><p class="note">${T('notReg')}</p></div>`;$('#view').innerHTML=h;bindBack();return}
   // her tournament (all stages)
   {const seenK=new Set();for(const p of playersIn(t)){const k=t.leagues.map(l=>l.teams.find(x=>(focusOf(x)||[]).includes(p))).find(Boolean)?.key;if(seenK.has(k))continue;seenK.add(k);h+=herBlock(t,p)}}
   // stage / league switch
-  if(t.leagues.length>1){h+=`<div class="toolbar"><div class="seg" role="group" aria-label="${T('stage')}">${t.leagues.map((l,i)=>`<button type="button" data-li="${i}" aria-pressed="${i===li}">${esc(l.system==='cvf-q18'?T('qualif'):l.system?T('main'):l.name)}</button>`).join('')}</div></div>`}
+  if(t.leagues.length>1){h+=`<div class="toolbar"><div class="seg" role="group" aria-label="${T('stage')}">${t.leagues.map((l,i)=>`<button type="button" data-li="${i}" aria-pressed="${i===li}">${esc(l.system==='cvf-q18'?T('qualif'):isCvf(l)?T('main'):l.name)}</button>`).join('')}</div></div>`}
+  if(preDraw(t,league)){h+=`<p class="note">${T('cvfPreDraw')}</p>`+pairsBlock(league,new Set(focusKeys(league)));$('#view').innerHTML=h;bindBack();
+    document.querySelectorAll('[data-li]').forEach(b=>b.addEventListener('click',()=>{leagueSel[t.id]=+b.dataset.li;mode='auto';render()}));return}
   const L0=build(t,league,false);const proj=mode==='proj'||!L0.hasOfficial;const L=proj&&L0.hasOfficial?build(t,league,true):L0;
   h+=`<div class="toolbar"><div class="seg" role="group"><button type="button" data-mode="auto" aria-pressed="${!proj}" ${L0.hasOfficial?'':'disabled'}>${T('showOfficial')}</button><button type="button" data-mode="proj" aria-pressed="${proj}">${T('showProj')}</button></div>
     <span class="pill ${proj?'proj':'official'}">${proj?T('projected'):T('official')}</span></div>`;
@@ -660,12 +698,13 @@ function herBlock(t,player){
   const items=[];let me=null,info='',finTxt='',paths='';
   for(const lg of t.leagues){
     const tm=lg.teams.find(x=>(focusOf(x)||[]).includes(player));if(!tm)continue;me=tm;const k=tm.key;
+    if(preDraw(t,lg)){info=`${esc(lg.name)} · ${T('seed')} ${tm.seed}`;continue}
     const L=build(t,lg,false);const stageName=isCvf(lg)?(lg.system==='cvf-q18'?T('qualif'):T('main')):lg.name;
     const g=L.groups.find(x=>x.teams.includes(k));
     if(g)for(const m of [...g.matches].sort((a,b)=>(a.no||a.round||0)-(b.no||b.round||0)))if(m.a===k||m.b===k)items.push(tlItem(m,k,L,`${stageName} · ${T('group')} ${g.name}`));
     const ko=[...L.ko].sort((a,b)=>(a.match.no||a.t.round||0)-(b.match.no||b.t.round||0));
     for(const r of ko)if(r.match.a===k||r.match.b===k)items.push(tlItem({...r.match,round:r.match.round||r.t.round,id:r.id},k,L,`${stageName} · ${T(r.t.stage)}`));
-    info=`${T('seed')} ${tm.seed}${tm.club?' · '+esc(tm.club):''}${g?` · ${T('group')} ${g.name}`:''}`;
+    info=`${isCvf(lg)?'':esc(lg.name)+' · '}${T('seed')} ${tm.seed}${tm.club?' · '+esc(tm.club):''}${g?` · ${T('group')} ${g.name}`:''}`;
     const fr=L.final&&L.final.find(r=>r.key===k);
     if(fr&&!fr.q)finTxt=`<span class="pill her">${T('finalPlace')} ${placeTxt(fr)}${fr.pts!==undefined?' · '+fr.pts+' '+T('pts'):''}</span>`;
     if(statusOf(t)!=='finished')paths+=nextPaths(L,k,g);

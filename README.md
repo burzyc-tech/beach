@@ -8,7 +8,7 @@ Webová stránka, která sama sleduje turnaje vaší dcery (nebo více hráček)
 - vzájemné zápasy proti konkrétní soupeřce nebo dvojici,
 - čeština i angličtina, funguje i na mobilu.
 
-Data se berou z **volejbalpraha.cz** (Pražská beachliga a Letní beachliga) a z **cvf.cz** (ABV celostátní a MČR, kategorie U14 až U20 ženy). Oblastní turnaje ABV se nesledují.
+Data se berou z **volejbalpraha.cz** (Pražská beachliga a Letní beachliga) a z **cvf.cz** (ABV celostátní a MČR, kategorie U14 až U20 ženy, na přání i ženy). Oblastní turnaje ABV se nesledují.
 
 **Nic se neplatí.** Stránka běží zdarma na GitHubu. Potřebujete jen e-mail, počítač s prohlížečem a asi 15 minut.
 
@@ -115,7 +115,7 @@ Adresu pošlete komukoli. Nikdo nepotřebuje účet ani aplikaci. Na mobilu si j
 
 ## Jak to pak funguje
 
-- Data se aktualizují **sama**: o víkendech každých 15 minut (cca 6 až 21 h), ve všední dny každé 3 hodiny.
+- Data se aktualizují **sama**: ve dny, kdy hráčka hraje turnaj (včetně páteční kvalifikace ABV), každých 15 minut (cca 6 až 21 h), jinak každé 3 hodiny.
 - Tlačítko **Obnovit** na stránce jen načte nejnovější už stažená data. Stránka se navíc sama kontroluje každých 5 minut.
 - Potřebujete aktualizaci hned? **Actions**, vlevo **Aktualizace dat**, vpravo **Run workflow** a znovu **Run workflow**. Za 1 až 2 minuty je hotovo.
 
@@ -131,6 +131,10 @@ Otevřete soubor `extra-links.txt`, tužkou ho upravte a na nový řádek vložt
 **Hráčka už nehraje některou kategorii ABV a nechci ji vidět v žebříčku.**
 Do řádku hráčky přidejte `"abvExclude": ["ZKY"]`. Kódy: `ZKY` = U16, `KKY` = U18, `JKY` = U20, `Z` = ženy. Příklad:
 `{ "name": "Anna Nováková", "nick": "Anička", "photo": "", "abvExclude": ["ZKY"] }`
+
+**Hráčka hraje i turnaje žen (ABV Ženy).**
+Do řádku hráčky přidejte `"seniors": true`. Pak se hledají i celostátní turnaje ČVS v kategorii Ženy (a U21 až U23, kdyby je svaz vypsal). Pražská beachliga má jen mládežnické kategorie. Příklad:
+`{ "name": "Eva Nováková", "nick": "Evča", "photo": "", "seniors": true }`
 
 **Chci znovu dohledat celou historii.**
 **Actions**, **Aktualizace dat**, **Run workflow**, zaškrtněte **Dohledat i celou historii turnajů** a spusťte.
